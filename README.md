@@ -32,6 +32,7 @@ English | [简体中文](README.zh.md)
 🖼️ **Covers** — show book [covers](docs/covers.md) in the terminal\
 🏷️ **Metadata** — look up and edit e-book [metadata](docs/metadata.md)\
 📖 **Send to Kindle** — deliver files to your [Kindle address](docs/kindle.md)\
+📚 **Web novels** — download free-to-read novels from user-defined [book sources](docs/novel.md), no login needed\
 🌏 **Send to WeRead** — import books into your [WeRead](docs/weread.md) shelf\
 🕒 **Profile** — check your daily download quota\
 🎨 **Themes** — change the color theme\

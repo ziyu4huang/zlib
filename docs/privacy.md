@@ -16,6 +16,7 @@ when you ask for something, and only to the services that task needs.
 | Send to Kindle | The e-book file and your Kindle address | Your own SMTP server |
 | Import to WeRead, WeRead lookup | The e-book file, or the title | Tencent's WeRead, under your WeRead account or API key |
 | `zlib update` | A request for the latest release | GitHub |
+| Novel download | Your search text and requests for the site's public pages | The book-source site you configured, as the anonymous `zlib-novel` client |
 
 Metadata lookups never send the file itself, only its title, authors and ISBN.
 Your Google Books and WeRead API keys are sent only to their own services.

@@ -62,6 +62,17 @@ func TestMCPCancelledCallsNeverLoadAccountOrSend(t *testing.T) {
 			_, _, err := handleMCPDownloadBook(ctx, nil, mcpDownloadBookInput{ID: "42:abc", Dir: filepath.Join(t.TempDir(), "unused")})
 			return err
 		},
+		"novel search": func() error {
+			url := withNovelSite(t)
+			_ = url
+			_, _, err := handleMCPSearchNovels(ctx, nil, mcpSearchNovelsInput{Query: "fixture", Source: "example"})
+			return err
+		},
+		"novel download": func() error {
+			url := withNovelSite(t)
+			_, _, err := handleMCPDownloadNovel(ctx, nil, mcpDownloadNovelInput{Source: "example", URL: url + "/book/1", Dir: filepath.Join(t.TempDir(), "unused")})
+			return err
+		},
 		"kindle": func() error {
 			_, _, err := handleMCPSendToKindle(ctx, nil, mcpSendToKindleInput{FilePath: "fixture.epub"})
 			return err
@@ -168,12 +179,12 @@ func TestMCPIndependentWriteCapabilities(t *testing.T) {
 		hidden []string
 		count  int
 	}{
-		{"download", mcpServerOptions{DisableDownload: true}, []string{"download_book"}, 14},
-		{"delete", mcpServerOptions{DisableHistoryDelete: true}, []string{"delete_download_history"}, 14},
-		{"kindle", mcpServerOptions{DisableKindle: true}, []string{"send_to_kindle"}, 14},
-		{"weread", mcpServerOptions{DisableWeRead: true}, []string{"import_to_weread"}, 14},
-		{"metadata edit", mcpServerOptions{DisableMetadataEdit: true}, []string{"edit_metadata"}, 14},
-		{"read only", mcpServerOptions{ReadOnly: true}, []string{"download_book", "delete_download_history", "send_to_kindle", "import_to_weread", "edit_metadata"}, 10},
+		{"download", mcpServerOptions{DisableDownload: true}, []string{"download_book", "download_novel"}, 15},
+		{"delete", mcpServerOptions{DisableHistoryDelete: true}, []string{"delete_download_history"}, 16},
+		{"kindle", mcpServerOptions{DisableKindle: true}, []string{"send_to_kindle"}, 16},
+		{"weread", mcpServerOptions{DisableWeRead: true}, []string{"import_to_weread"}, 16},
+		{"metadata edit", mcpServerOptions{DisableMetadataEdit: true}, []string{"edit_metadata"}, 16},
+		{"read only", mcpServerOptions{ReadOnly: true}, []string{"download_book", "delete_download_history", "send_to_kindle", "import_to_weread", "edit_metadata"}, 11},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			session := connectMCPTestSession(t, tc.opts, nil)

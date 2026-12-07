@@ -137,7 +137,7 @@ bundles, with new names, URLs and hashes.
   manifest nor `${user_config.*}`. A bundle unpacked by hand and registered with
   its command (`server/zlib mcp`) and the two `ZLIB_MCP_*` environment variables
   works in both: Codex called `read_metadata` through it and Grok's `mcp doctor`
-  found all 15 tools and called it too. Their users run `zlib mcp` from the CLI
+  found all the tools and called them too. Their users run `zlib mcp` from the CLI
   as before ([MCP server](mcp.md)).
 - A bundle holds the `zlib` executable, so a user who installs it still needs the
   CLI on their `PATH` to run `zlib login` (the session is shared). The server

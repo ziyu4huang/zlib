@@ -180,7 +180,8 @@ func TestThirdPartyPackagesCannotSeeTheSession(t *testing.T) {
 	for path, f := range goFiles(t) {
 		switch {
 		case strings.HasPrefix(path, "metasource/"), strings.HasPrefix(path, "aimatch/"),
-			strings.HasPrefix(path, "ebookmeta/"), strings.HasPrefix(path, "weread/"):
+			strings.HasPrefix(path, "ebookmeta/"), strings.HasPrefix(path, "weread/"),
+			strings.HasPrefix(path, "novel/"):
 		default:
 			continue
 		}

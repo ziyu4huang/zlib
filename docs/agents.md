@@ -3,8 +3,9 @@
 [README](../README.md) · [Plugin installation](../README.md#agent-setup)
 
 The shared [zlib](../.agents/skills/zlib/SKILL.md),
-[metadata](../.agents/skills/metadata/SKILL.md) and
-[Kindle](../.agents/skills/kindle/SKILL.md) skills live in `.agents/skills/`.
+[metadata](../.agents/skills/metadata/SKILL.md),
+[Kindle](../.agents/skills/kindle/SKILL.md) and
+[novel](../.agents/skills/novel/SKILL.md) skills live in `.agents/skills/`.
 The Claude Code, Codex and Grok plugins bundle these skills and register the
 [MCP server](mcp.md) (`zlib mcp`). The skills call the locally installed CLI
 through the agent's shell, and the MCP server is that same CLI, so there is no

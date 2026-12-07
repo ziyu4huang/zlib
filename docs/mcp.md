@@ -160,7 +160,7 @@ Add flags after `mcp`, for example `"args": ["mcp", "--read-only"]`:
 | Flag | Effect |
 | --- | --- |
 | `--read-only` | Expose only read tools: no download, history deletion, Kindle or WeRead delivery, or metadata editing |
-| `--disable-download` | Hide `download_book` |
+| `--disable-download` | Hide `download_book` and `download_novel` |
 | `--disable-history-delete` | Hide `delete_download_history` |
 | `--disable-kindle` | Hide `send_to_kindle` and block delivery after a download |
 | `--disable-weread` | Hide `import_to_weread` and block WeRead import after a download |
@@ -220,6 +220,10 @@ existing book.
 
 ## Tools
 
+The `search_novels` and `download_novel` tools work from book-source rule
+files and never touch the Z-Library session, so they answer even when the
+server is not signed in ([Web novels](novel.md)).
+
 | Tool | Mode | Description |
 | --- | --- | --- |
 | `search_books` | Read | Search books with format, language, year, and order filters |
@@ -230,7 +234,9 @@ existing book.
 | `get_download_history` | Read | Paged download history with optional format filter |
 | `get_profile` | Read | Account profile and daily quota |
 | `check_domains` | Read | Probe known mirrors to find reachable domains |
+| `search_novels` | Read | Search the user's book-source rule files for free web novels; needs no Z-Library login |
 | `download_book` | Write | Download a book by `id:hash` with MCP progress notifications. Writes the record's valid ISBN into the saved file's metadata and reports it as `isbn`, and for an EPUB the Z-Library ID as `zlib_id`; pass `no_embed` to leave the file untouched ([details](usage.md#download)) |
+| `download_novel` | Write | Download a web novel's chapters from a book source and assemble EPUB or TXT; resumable by rerunning the same call ([book sources](novel.md)) |
 | `delete_download_history` | Write | Remove an entry from remote history by ID or `id:hash` |
 | `send_to_kindle` | Write | Send a local ebook file to Kindle via SMTP |
 | `import_to_weread` | Write | Import a local EPUB, PDF, MOBI, AZW3 or TXT file into WeRead ([guide](weread.md)) |

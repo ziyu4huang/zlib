@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/heartleo/zlib/internal/metasource"
+	"github.com/heartleo/zlib/internal/novel"
 	"github.com/heartleo/zlib/internal/weread"
 	"github.com/heartleo/zlib/internal/zlib"
 	"github.com/spf13/cobra"
@@ -77,7 +78,8 @@ func exitCode(err error) int {
 	case errors.Is(err, errNotLoggedIn), errors.Is(err, zlib.ErrNotLoggedIn), errors.Is(err, zlib.ErrSessionExpired),
 		errors.Is(err, weread.ErrNotLoggedIn), errors.Is(err, weread.ErrSessionExpired):
 		return exitAuth
-	case errors.Is(err, zlib.ErrBotProtection), errors.Is(err, zlib.ErrNoDomain), errors.Is(err, zlib.ErrRedirectLoop), errors.Is(err, zlib.ErrMirrorUnverified):
+	case errors.Is(err, zlib.ErrBotProtection), errors.Is(err, zlib.ErrNoDomain), errors.Is(err, zlib.ErrRedirectLoop), errors.Is(err, zlib.ErrMirrorUnverified),
+		errors.Is(err, novel.ErrBlocked):
 		return exitNetwork
 	}
 	if errors.Is(err, metasource.ErrAllSourcesFailed) {

@@ -237,6 +237,7 @@ These files live under `~/.config/zlib/`:
 | `config.json` | Theme and last successful login email |
 | `kindle.json` | Kindle recipient, sender and SMTP server settings |
 | `weread.json` | WeRead login tokens, device ID and nickname from `zlib weread login` |
+| `novel/*.json` | Book-source rule files, one per site ([Web novels](novel.md)) |
 
 Login does not save your password. Session cookies provide account access, so
 keep `session.json` and exported Cookie files private. The Kindle configuration

@@ -56,6 +56,16 @@ func executeRootForTest(t *testing.T, args ...string) (string, error) {
 		rootCmd.SetOut(os.Stdout)
 		rootCmd.SetErr(os.Stderr)
 		rootCmd.SetArgs(nil)
+		// cobra captures the root writer in the completion subcommands'
+		// closures at initialization, so a completion command left over from
+		// this run would write into this run's dead buffer; drop it and let
+		// the next run initialize its own.
+		for _, cmd := range rootCmd.Commands() {
+			if cmd.Name() == "completion" {
+				rootCmd.RemoveCommand(cmd)
+				break
+			}
+		}
 	})
 
 	_, err := rootCmd.ExecuteC()

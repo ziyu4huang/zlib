@@ -81,6 +81,7 @@ func TestMCPCheckDomainsRejectsAgentProxy(t *testing.T) {
 
 func TestMCPAllowedDirConfinesWrites(t *testing.T) {
 	withDemoMCPFixtures(t)
+	novelURL := withNovelSite(t)
 	t.Setenv(downloadDirEnvVar, "")
 	root, err := resolveAllowedDir(t.TempDir())
 	if err != nil {
@@ -103,6 +104,14 @@ func TestMCPAllowedDirConfinesWrites(t *testing.T) {
 	}
 	if _, err := os.Stat(escaped); !os.IsNotExist(err) {
 		t.Fatalf("rejected download created %s", escaped)
+	}
+
+	// A novel download is confined the same way.
+	if res := call("download_novel", map[string]any{"source": "example", "url": novelURL + "/book/1", "dir": escaped}); !res.IsError || !strings.Contains(toolText(t, res), "outside the allowed directory") {
+		t.Fatalf("novel download outside the allowed directory was not rejected: %+v", res)
+	}
+	if _, err := os.Stat(escaped); !os.IsNotExist(err) {
+		t.Fatalf("rejected novel download created %s", escaped)
 	}
 
 	res := call("download_book", map[string]any{"id": "115066162:e9f13b"})

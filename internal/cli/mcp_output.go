@@ -154,6 +154,8 @@ func argumentConstraints() map[string]string {
 		"query":     "must not be empty",
 		"id":        "must not be empty (expected id:hash)",
 		"file_path": "must not be empty",
+		"url":       "must not be empty (a book page URL from search_novels)",
+		"source":    "must not be empty (a book source id)",
 		"page":      "must be 1 or greater",
 		"count":     "must be between 1 and 50",
 		"from_year": years,

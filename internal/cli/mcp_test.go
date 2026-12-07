@@ -96,6 +96,8 @@ func TestMCPListToolsAndSchemas(t *testing.T) {
 		"read_metadata",
 		"lookup_metadata",
 		"edit_metadata",
+		"search_novels",
+		"download_novel",
 	}
 	var gotNames []string
 	for _, tool := range res.Tools {
@@ -147,8 +149,8 @@ func TestMCPListToolsAndSchemas(t *testing.T) {
 			t.Errorf("read-only server exposed write tool %q", tool.Name)
 		}
 	}
-	if len(roRes.Tools) != 10 {
-		t.Errorf("read-only tool count = %d, want 10", len(roRes.Tools))
+	if len(roRes.Tools) != 11 {
+		t.Errorf("read-only tool count = %d, want 11", len(roRes.Tools))
 	}
 }
 

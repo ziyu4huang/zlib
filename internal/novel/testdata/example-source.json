@@ -1,0 +1,40 @@
+{
+  "bookSourceUrl": "https://novels.example",
+  "bookSourceName": "Example Novels",
+  "bookSourceComment": "Schema example for zlib's book-source rules. The host is a placeholder, not a real site; copy the file, rename it to your source's id and fill in the real site's selectors.",
+  "enabled": true,
+  "charset": "gbk",
+  "delayMs": 1000,
+  "hosts": [],
+  "searchUrl": {
+    "url": "/search?q={{key}}&page={{page}}",
+    "method": "get"
+  },
+  "ruleSearch": {
+    "bookList": "css:.result-item",
+    "name": "css:h3 a",
+    "bookUrl": "css:h3 a@href",
+    "author": "css:.author",
+    "intro": "css:.intro",
+    "coverUrl": "css:img@src",
+    "lastChapter": "css:.latest a"
+  },
+  "ruleBookInfo": {
+    "name": "css:#info h1",
+    "author": "css:#info .author",
+    "intro": "css:#intro",
+    "coverUrl": "css:#cover img@src",
+    "tocUrl": "css:a#toc-link@href"
+  },
+  "ruleToc": {
+    "chapterList": "css:#chapters li a",
+    "chapterName": "text",
+    "chapterUrl": "@href",
+    "nextTocUrl": "css:a.next@href"
+  },
+  "ruleContent": {
+    "content": "css:#content",
+    "remove": ["css:.ad", "css:script"],
+    "nextContentUrl": "css:a.next-page@href"
+  }
+}
